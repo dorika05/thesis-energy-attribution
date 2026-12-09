@@ -1,0 +1,42 @@
+{
+  "node": "node3",
+  "rapl_domains": [
+    "package-0",
+    "dram"
+  ],
+  "rate": 50,
+  "phases": {
+    "idle": {
+      "start": 1795534501.8256195,
+      "end": 1795534563.5247629,
+      "duration_s": 61.7
+    },
+    "load": {
+      "start": 1795534563.5247629,
+      "end": 1795534626.1131465,
+      "duration_s": 62.6
+    },
+    "drain": {
+      "start": 1795534626.1131468,
+      "end": 1795534687.8208969,
+      "duration_s": 61.7
+    }
+  },
+  "generator_cmd": "kubectl exec -n open5gs sweep-runner -- python3 -I /tmp/reg_generator.py 50 60",
+  "analysis": {
+    "package-0": {
+      "idle_power_w": 8.976,
+      "loaded_power_w": 12.548,
+      "step_size_w": 3.572,
+      "t_s_95_s": 7.0,
+      "t_d_5_s": 14.4
+    },
+    "dram": {
+      "idle_power_w": 0.136,
+      "loaded_power_w": 0.68,
+      "step_size_w": 0.544,
+      "t_s_95_s": 7.0,
+      "t_d_5_s": 14.4
+    }
+  }
+}

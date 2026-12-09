@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "experiment_id": "open5gs-ueransim-1core-200ue",
+  "run_id": "open5gs-ueransim-1core-200ue.20261124T124123Z.s1795524083",
+  "timestamps_note": "UTC, explicit offset; epoch is authoritative, this string is for humans",
+  "node": "node3",
+  "seed": 1795524083,
+  "lambda_unit": "reg/s",
+  "periods_s": {
+    "t_s": 60.0,
+    "t_m": 300.0,
+    "t_d": 60.0
+  },
+  "idle_levels": 3,
+  "rates": [
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0
+  ],
+  "dry_run": false,
+  "dry_scale": null,
+  "preflight": [
+    {
+      "metric": "hardware_rapl_energy_joules_total",
+      "status": "ok (2 series)",
+      "claim_if_absent": "every energy result, and therefore `b` in watts and all energy-per-unit-of-work"
+    },
+    {
+      "metric": "hardware_cpu_seconds_total",
+      "status": "ok (8 series)",
+      "claim_if_absent": "every CPU-time result, and the comparison of energy shape against CPU shape"
+    },
+    {
+      "metric": "hardware_cgroup_root_cpu_seconds_total",
+      "status": "ok (3 series)",
+      "claim_if_absent": "whether node CPU time is accounted for by the control-group hierarchy"
+    }
+  ],
+  "interval_check": [
+    "measured cadence 10.00 s (slowest reference metric: hardware_rapl_energy_joules_total)",
+    "t_m=300.0s clears the usable floor 170.0s",
+    "split piece 150.0s = 15 cadence periods exactly"
+  ],
+  "refused_but_forced": false,
+  "cadence_json": "/tools/cadence.json",
+  "generator_cmd_template": "python3 -I /tmp/reg_generator.py {rate} {duration}",
+  "grafana_annotations": "not configured",
+  "started": 1795524083.1503944,
+  "started_iso": "2026-11-24T12:41:23.150394+00:00",
+  "finished": 1795529543.368806,
+  "finished_iso": "2026-11-24T14:12:23.368806+00:00",
+  "archive_window": {
+    "start": 1795524023.1503944,
+    "end": 1795529603.368806,
+    "start_iso": "2026-11-24T12:40:23.150394+00:00",
+    "end_iso": "2026-11-24T14:13:23.368806+00:00",
+    "margin_s": 60.0
+  }
+}
