@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: hardware-exporter
+  namespace: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: hardware-exporter
+  template:
+    metadata:
+      labels:
+        app: hardware-exporter
+    spec:
+      containers:
+      - name: exporter
+        image: localhost:5000/hardware-exporter:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+          name: metrics
+        securityContext:
+          privileged: true
+        volumeMounts:
+        - name: sys
+          mountPath: /host/sys
+          readOnly: true
+        - name: proc
+          mountPath: /host/proc
+          readOnly: true
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+      volumes:
+      - name: sys
+        hostPath:
+          path: /sys
+      - name: proc
+        hostPath:
+          path: /proc
